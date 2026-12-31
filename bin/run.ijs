@@ -55,7 +55,7 @@ main=: monad define
   indir =. jpathsep abspath indir
   outdir=. jpathsep abspath outdir
   temp_path=. jpath '~temp/test.ijs'
-  version=. < 3
+  features=. < (<'tests') ,: < ;:'results_per_test task_ids' 
 
 
   1!:44 indir
@@ -81,11 +81,11 @@ main=: monad define
   
   write_output=. (< outdir,'/results.json') 1!:2~ enc_json@:|: 
   if. 'error' -: s=. status results do. 
-    output=. (;:'version status message') ,. version , (0;1) {:: results
+    output=. (;:'features status message') ,. features , (0;1) {:: results
     write_output output
     exit 1
   else.
-    output=. (;:'version status tests') ,. version , s ; < fo test_sort eo results
+    output=. (;:'features status tests') ,. features , s ; < fo test_sort eo results
     write_output output
     exit 0
   end.
