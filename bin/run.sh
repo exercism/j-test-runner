@@ -53,7 +53,7 @@ if ! jq -e . "${results_file}" >/dev/null 2>&1; then
         fi
         message=$(printf "%s\n%s" "${test_output}" "${message}")
     fi
-    jq -n --arg message "${message}" '{version: 3, status: "error", message: $message}' > "${results_file}"
+    jq -n --arg message "${message}" '{features: {tests: ["results_per_test", "task_ids"]}, status: "error", message: $message}' > "${results_file}"
 fi
 
 result=$(jq . "${results_file}")
