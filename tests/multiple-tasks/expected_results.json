@@ -1,0 +1,59 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "status": "pass",
+      "name": "Store the expected baking time: the expected baking time",
+      "test_code": "3 : 0\n    \n  expected=. 40\n  assert expected -: expected_bake_time\n)",
+      "task_id": 1
+    },
+    {
+      "status": "pass",
+      "name": "Calculate the time that is left: after 30 minutes",
+      "test_code": "3 : 0\n    \n  elapsed =. 30\n  expected=. 10\n  assert expected -: remaining_time elapsed\n)",
+      "task_id": 2
+    },
+    {
+      "status": "pass",
+      "name": "Calculate the time that is left: after 40 minutes",
+      "test_code": "3 : 0\n    \n  elapsed =. 40\n  expected=. 0\n  assert expected -: remaining_time elapsed\n)",
+      "task_id": 2
+    },
+    {
+      "status": "pass",
+      "name": "Calculate the time that is left: after 15 minutes",
+      "test_code": "3 : 0\n    \n  elapsed =. 15\n  expected=. 25\n  assert expected -: remaining_time elapsed\n)",
+      "task_id": 2
+    },
+    {
+      "status": "pass",
+      "name": "Calculate the preparation time: three layers",
+      "test_code": "3 : 0\n    \n  layers  =. 3\n  expected=. 6\n  assert expected -: preparation_time layers\n)",
+      "task_id": 3
+    },
+    {
+      "status": "pass",
+      "name": "Calculate the preparation time: one layer",
+      "test_code": "3 : 0\n    \n  layers  =. 1\n  expected=. 2\n  assert expected -: preparation_time layers\n)",
+      "task_id": 3
+    },
+    {
+      "status": "pass",
+      "name": "Calculate the total working time: three layers, 20 minutes in the oven",
+      "test_code": "3 : 0\n    \n  layers  =. 3\n  elapsed =. 20\n  expected=. 26\n  assert expected -: layers total_time elapsed\n)",
+      "task_id": 4
+    },
+    {
+      "status": "pass",
+      "name": "Calculate the total working time: one layer, 30 minutes in the oven",
+      "test_code": "3 : 0\n    \n  layers  =. 1\n  elapsed =. 30\n  expected=. 32\n  assert expected -: layers total_time elapsed\n)",
+      "task_id": 4
+    }
+  ]
+}
